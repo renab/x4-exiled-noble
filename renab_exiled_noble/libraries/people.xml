@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <add sel="/peopledefinitions">
+    <people id="renab_house_retinue" playeronly="true">
+      <fillpercent min="100" max="100"/>
+      <person role="service" weight="55">
+        <select faction="hapes" tags="[service, regular]"/>
+      </person>
+      <person role="marine" weight="45">
+        <select faction="hapes" tags="[marine, regular]"/>
+      </person>
+    </people>
+  </add>
+</diff>

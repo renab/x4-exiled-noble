@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content id="renab_exiled_noble" name="Exiled Noble" author="Renab" version="032" date="2026-12-28" save="0" description="Restore House Kaelith from exile in Nazzri. Includes the Hapan Corsair trait and a Hapan Court mission for SW Interworlds.">
+  <dependency version="800"/>
+  <dependency id="SW Interworlds" version="091"/>
+</content>

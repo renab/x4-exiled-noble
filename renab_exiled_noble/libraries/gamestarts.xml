@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <add sel="/gamestarts/gamestart[@id='x4ep1_sw_hapes_noble']" pos="after">
+    <gamestart id="renab_exiled_noble" name="{987462,1}" description="{987462,2}" image="gamestart_hapes_noble" group="1">
+      <info>
+        <item name="{1021,8}" value="{999840,603130}"/>
+        <item name="{1021,1}" value="{999840,912701}"/>
+        <item name="{1021,2}" value="{999840,113510}"/>
+        <item name="{1021,3}" value="75000"/>
+      </info>
+      <cutscene ref="gamestart_sw_blank"/>
+      <type name="{1021,94}" description="{1021,95}"/>
+      <location galaxy="swi_galaxy_macro" sector="swi_clusternazzri_sector001_macro">
+        <position x="-10000" z="-65500"/>
+        <rotation yaw="65" pitch="0.0" roll="0.0"/>
+      </location>
+      <player macro="character_player_scientist_macro" female="true" money="75000" name="{999840,603130}">
+        <ship macro="hapan_m_macro">
+          <loadout>
+            <macros>
+              <engine macro="engine_hapan_m_macro" path="../con_engine_01"/>
+              <weapon macro="weapon_ga60_m_laser_macro" path="../con_weapon_01"/>
+              <weapon macro="weapon_ga60_m_laser_macro" path="../con_weapon_02"/>
+              <weapon macro="weapon_ga60_m_laser_macro" path="../con_weapon_03"/>
+              <weapon macro="weapon_ga60_m_laser_macro" path="../con_weapon_04"/>
+              <weapon macro="weapon_krupx_s_guided_macro" path="../con_weapon_05"/>
+              <weapon macro="weapon_krupx_s_guided_macro" path="../con_weapon_06"/>
+              <shield macro="shield_m_cec600yt_01_macro" path="../con_shield_01"/>
+            </macros>
+            <ammunition>
+              <ammunition macro="missile_ion_light_macro" exact="8"/>
+              <ammunition macro="missile_proton_light_macro" exact="4"/>
+              <ammunition macro="eq_arg_satellite_02_macro" exact="25"/>
+              <ammunition macro="countermeasure_flares_01_macro" exact="8"/>
+            </ammunition>
+            <software>
+              <software ware="software_dockmk2"/>
+              <software ware="software_flightassistmk1"/>
+              <software ware="software_scannerlongrangemk2"/>
+              <software ware="software_scannerobjectmk2"/>
+              <software ware="software_targetmk1"/>
+            </software>
+            <virtualmacros>
+              <thruster macro="thruster_gen_m_allround_01_mk2_macro"/>
+            </virtualmacros>
+          </loadout>
+          <pilot faction="hapes" race="argon" tags="aipilot">
+            <skills>
+              <skill type="piloting" value="5"/>
+              <skill type="morale" value="6"/>
+            </skills>
+          </pilot>
+          <people people="renab_house_retinue" fillpercent="100"/>
+        </ship>
+        <inventory>
+          <ware ware="weapon_gen_spacesuit_repairlaser_01_mk1" amount="1"/>
+          <ware ware="software_scannerobjectmk3" amount="1"/>
+          <ware ware="inv_timewarp" amount="1"/>
+        </inventory>
+        <blueprints>
+          <ware ware="clothingmod_0001"/>
+          <ware ware="clothingmod_0002"/>
+          <ware ware="module_arg_dock_m_01_lowtech"/>
+          <ware ware="pier_hap_harbor_02"/>
+          <ware ware="storage_hap_s_container_01"/>
+          <ware ware="struct_hap_base_01"/>
+          <ware ware="struct_hap_cross_01"/>
+          <ware ware="struct_hap_vertical_01"/>
+          <ware ware="module_gen_prod_energycells_01"/>
+          <ware ware="paintmod_0006"/>
+          <ware ware="paintmod_0048"/>
+          <ware ware="paintmod_0049"/>
+          <ware ware="paintmod_0050"/>
+          <ware ware="paintmod_0097"/>
+          <ware ware="paintmod_0098"/>
+          <ware ware="paintmod_0099"/>
+          <ware ware="paintmod_0100"/>
+          <ware ware="paintmod_0060"/>
+          <ware ware="storage_hap_s_solid_01"/>
+          <ware ware="module_gen_proc_scrapworks"/>
+          <ware ware="module_gen_prod_scrap_recycler"/>
+          <ware ware="module_pirate_ships_m_dockarea"/>
+          <ware ware="buildmodule_asteroidbase"/>
+        </blueprints>
+        <research>
+          <ware ware="research_teleportation"/>
+          <ware ware="research_radioreceiver"/>
+          <ware ware="research_sensorbooster"/>
+          <ware ware="research_tradeinterface"/>
+          <ware ware="research_mod_engine_mk1"/>
+          <ware ware="research_mod_shield_mk1"/>
+          <ware ware="research_mod_ship_mk1"/>
+          <ware ware="research_mod_weapon_mk1"/>
+          <ware ware="research_module_welfare_1_pre"/>
+          <ware ware="research_module_welfare_1"/>
+          <ware ware="research_seta_pre"/>
+          <ware ware="research_seta"/>
+        </research>
+        <encyclopedia>
+          <entry type="warebasket" ref="research_gamestart_common"/>
+        </encyclopedia>
+        <theme paint="painttheme_player_01"/>
+      </player>
+      <universe>
+        <factions>
+          <relations>
+            <relation faction="galempire" otherfaction="player" relation="-0.05"/>
+            <relation faction="newrepublic" otherfaction="player" relation="-0.05"/>
+            <relation faction="rebelalliance" otherfaction="player" relation="-0.05"/>
+            <relation faction="ascendancy" otherfaction="player" relation="-0.05"/>
+            <relation faction="mandodw" otherfaction="player" relation="-0.05"/>
+            <relation faction="commerceguild" otherfaction="player" relation="-0.01"/>
+            <relation faction="hapes" otherfaction="player" relation="0.005"/>
+            <relation faction="valarian" otherfaction="player" relation="0.1"/>
+          </relations>
+        </factions>
+      </universe>
+    </gamestart>
+  </add>
+</diff>

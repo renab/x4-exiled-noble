@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="44">
+  <page id="987462" title="Exiled Noble" descr="Hapan privateer gamestart">
+    <t id="1">Exiled Noble</t>
+    <t id="2">INITIAL DIFFICULTY: Moderate\n\nYou were nine when the Queen Mother’s envoy came for your family seal. A prize crew had brought a royal courier into port, its dead captain still at the helm. Your mother swore the orders bore the Court’s own cipher. By dawn your House had lost its title and you were bound for exile.\n\nYears later, in Nazzri, you find the family accounts hidden aboard the last of your mother’s corvettes. For generations your House took prizes for Hapes. At Court, no one spoke of it.\n\nThe Pirate Syndicates still honour her signature. You mean to put it to work. Take your first prize, build a haven among the rocks, and make the Hapan Court ask for your family’s service again. This time, the title comes first.</t>
+    <t id="10">Restoration of House Kaelith</t>
+    <t id="11">A sealed letter from the Hapan Court\n\nKaelith,\n\nYour mother kept her copy of the orders. We kept ours. The cipher was genuine. Some at Court would prefer that the matter end there. I have secured you a hearing.\n\nTo reclaim your seat, hold all three qualifications at once.\n\n• Earn +20 reputation with Hapes.\n• Hold 25,000,000 Cr in your personal account. The treasury will inspect the balance and take nothing.\n• Own an operational privateer haven in any sector. An Asteroid Wharf or Improvised Wharf qualifies. A station with an operational dock, Scrap Processor and Scrap Recycler also qualifies. All required modules must be working on the same station.\n\nWhen you qualify, the Court will send a Nova cruiser to your haven carrying the family seal.\n\nKeeper of the Privy Seal</t>
+    <t id="12">Noble standing, a Nova cruiser, and blueprints for a fully equipped Charubah</t>
+    <t id="13">Qualify for restoration</t>
+    <t id="14">Hapes %1/20 • Haven %2 • %3 / 25,000,000 Cr</t>
+    <t id="15">ready</t>
+    <t id="16">required</t>
+    <t id="17">House Kaelith restored</t>
+    <t id="18">By order of the Queen Mother, the sentence of exile is hereby struck from the rolls. House Kaelith resumes its seat at the Hapan Court.\n\nThe bearer of this seal may once again take prizes in service of the Crown. The Admiralty has released to your House the plans to build, arm and provision the Charubah corvette. Your Nova cruiser, %1, awaits your orders near %2 in %3.\n\nYour mother asked me to return the seal to you in person. Forgive an old courtier for sending a ship in my place.</t>
+    <t id="19">HKS Vindication</t>
+    <t id="20">House Kaelith restored. HKS Vindication has arrived in %1.</t>
+    <t id="30">Hapan Corsair — Intimidation</t>
+    <t id="31">You have tested the nerve of the captain aboard %1. While you fly, each failed bailout roll under fire weakens their resolve. Demand surrender while the pressure lasts. After a minute without a qualifying attack, the captain recovers.</t>
+  </page>
+</language>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- SWI 0.91 runs this instanced cue for hits and surrender requests.
+       Check the saved start and current helm on every roll, including old saves. -->
+  <add sel="//cue[@name='PlayerOwnedShipAttacks']//do_if[@value=&quot;event.name != 'event_cue_signalled' or (($target.people.count)f / ($target.people.capacity)f) lt ((16 - $target.pilot.skill.morale)f / 16.0)&quot;]" pos="before">
+    <set_value name="$renabCorsair" exact="player.module == 'renab_exiled_noble' and $attacker == player.controlled and $attacker == player.occupiedship and $attacker.isclass.ship and not $attacker.isclass.spacesuit and not $target.isplayerowned and not $testcheat?"/>
+    <set_value name="$renabMorale" exact="$target.pilot.skill.morale"/>
+    <do_if value="$renabCorsair">
+      <!-- A pilot remembers only their own last encounter. Expire lazily, with no polling. -->
+      <set_value name="$renabPressure" exact="0"/>
+      <do_if value="$target.pilot.$renabCorsairUntil? and $target.pilot.$renabCorsairUntil gt player.age">
+        <set_value name="$renabPressure" exact="@$target.pilot.$renabCorsairPressure"/>
+      </do_if>
+      <set_value name="$renabMorale" exact="[$renabMorale - $renabPressure, 0].max"/>
+    </do_if>
+  </add>
+
+  <!-- Use the same effective morale for the surrender gate and the roll. -->
+  <replace sel="//cue[@name='PlayerOwnedShipAttacks']//do_if[@value=&quot;event.name != 'event_cue_signalled' or (($target.people.count)f / ($target.people.capacity)f) lt ((16 - $target.pilot.skill.morale)f / 16.0)&quot;]/@value">event.name != 'event_cue_signalled' or (($target.people.count)f / ($target.people.capacity)f) lt ((16 - $renabMorale)f / 16.0)</replace>
+  <replace sel="//cue[@name='PlayerOwnedShipAttacks']//set_value[@name='$pilotmorale']/@exact">$renabMorale * 1.75</replace>
+
+  <!-- Apply once after SWI's minimum chance and combat-ship penalty. -->
+  <add sel="//cue[@name='PlayerOwnedShipAttacks']//do_if[@chance='if not $testcheat? then $ejectchance else 100']" pos="before">
+    <do_if value="$renabCorsair">
+      <set_value name="$ejectchance" exact="[$ejectchance * 2, 50].min"/>
+    </do_if>
+  </add>
+
+  <!-- SWI sets $eject on a successful roll, including a partial crew evacuation.
+       Hails can use pressure but cannot build it or refresh its timer. -->
+  <add sel="//cue[@name='PlayerOwnedShipAttacks']//do_if[@chance='if not $testcheat? then $ejectchance else 100']" pos="after">
+    <do_if value="$renabCorsair and event.name != 'event_cue_signalled'">
+      <do_if value="not $eject?">
+        <set_value name="$renabPressure" exact="[$renabPressure + 1, 12].min"/>
+      </do_if>
+      <set_value name="$target.pilot.$renabCorsairPressure" exact="$renabPressure"/>
+      <set_value name="$target.pilot.$renabCorsairUntil" exact="player.age + 60s"/>
+      <do_if value="not player.entity.$renabCorsairSeen?">
+        <set_value name="player.entity.$renabCorsairSeen" exact="true"/>
+        <write_to_logbook category="general" title="{987462,30}" text="{987462,31}.[$target.knownname]"/>
+      </do_if>
+    </do_if>
+  </add>
+</diff>

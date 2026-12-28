@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="Renab_Exiled_Noble">
+  <cues>
+    <cue name="Exiled_Noble_Start" module="renab_exiled_noble">
+      <conditions>
+        <event_cue_signalled cue="md.Setup.GameStart"/>
+      </conditions>
+      <actions>
+        <run_actions ref="FixSyndicateStanding"/>
+        <add_licence faction="faction.player" licencefaction="faction.valarian" type="generaluseequipment"/>
+        <add_licence faction="faction.player" licencefaction="faction.valarian" type="generaluseship"/>
+        <set_value name="$InitialMap" exact="[
+          macro.swi_clusternazzri_sector001_macro,
+          macro.swi_clusterroqoo_sector001_macro,
+          macro.swi_clusterandalia_sector001_macro,
+          macro.swi_clusterhapes_sector001_macro,
+          macro.swi_clusterzeltros_sector001_macro
+        ]"/>
+        <run_actions ref="md.LIB_Generic.UncoverMap_SectorsAndGates">
+          <param name="InitialMap" value="$InitialMap"/>
+          <param name="UncoverShipyardsAndWharfs" value="true"/>
+          <param name="UncoverTradeStations" value="true"/>
+        </run_actions>
+      </actions>
+      <cues>
+        <cue name="Restore_House_Kaelith" namespace="this">
+          <delay exact="8s"/>
+          <actions>
+            <set_value name="$Restored" exact="false"/>
+            <set_value name="$LastProgress" exact="''"/>
+            <create_mission cue="this" name="{987462,10}" description="{987462,11}"
+                            faction="faction.hapes" type="missiontype.plot" difficulty="level.hard"
+                            rewardtext="{987462,12}" abortable="false">
+              <objective step="1" action="objective.custom" customaction="{987462,13}"/>
+            </create_mission>
+          </actions>
+          <cues>
+            <!-- Only the review repeats. All qualifications are sampled together. -->
+            <cue name="Court_Review" namespace="this">
+              <delay exact="15s"/>
+              <actions>
+                <set_value name="$Standing" exact="faction.player.relation.{faction.player.relationto.{faction.hapes}}.uivalue"/>
+                <set_value name="$Haven" exact="null"/>
+                <find_station_by_true_owner name="$Stations" faction="faction.player" space="player.galaxy" multiple="true"/>
+                <do_for_each name="$Station" in="$Stations">
+                  <do_if value="$Station.isoperational">
+                    <find_object_component object="$Station" name="$Wharf" checkoperational="true"
+                      macro="[macro.buildmodule_asteroidbase_macro, macro.buildmodule_pirate_ships_m_dockarea_macro]"/>
+                    <do_if value="$Wharf">
+                      <set_value name="$Haven" exact="$Station"/>
+                    </do_if>
+                    <do_else>
+                      <find_object_component object="$Station" name="$Processor" macro="macro.proc_gen_scrapworks_macro" checkoperational="true"/>
+                      <do_if value="$Processor">
+                        <find_object_component object="$Station" name="$Recycler" macro="macro.prod_gen_scrap_recycler_macro" checkoperational="true"/>
+                        <find_object_component object="$Station" name="$Dock" class="class.dockarea" checkoperational="true"/>
+                        <do_if value="$Recycler and $Dock">
+                          <set_value name="$Haven" exact="$Station"/>
+                        </do_if>
+                      </do_if>
+                    </do_else>
+                  </do_if>
+                  <do_if value="$Haven">
+                    <break/>
+                  </do_if>
+                </do_for_each>
+                <set_value name="$Status" exact="if $Haven then {987462,15} else {987462,16}"/>
+                <set_value name="$Progress" exact="{987462,14}.[$Standing, $Status, player.money.formatted.default]"/>
+                <do_if value="$Progress != parent.$LastProgress">
+                  <set_objective cue="parent" step="1" action="objective.custom" customaction="{987462,13}"
+                                 text="$Progress" silent="true" updatebriefing="true"/>
+                  <set_value name="parent.$LastProgress" exact="$Progress"/>
+                </do_if>
+                <do_if value="not parent.$Restored and $Standing ge 20 and player.money ge 25000000Cr and $Haven">
+                  <!-- Generate under Hapes for native equipment before handing over command. -->
+                  <create_ship name="$Nova" macro="hapan_nova_macro" sector="$Haven.sector">
+                    <owner exact="faction.hapes" overridenpc="true"/>
+                    <loadout>
+                      <level exact="1"/>
+                    </loadout>
+                    <pilot>
+                      <select faction="faction.hapes" tags="tag.aipilot"/>
+                    </pilot>
+                    <people ref="hapes_military_crew"/>
+                    <safepos object="$Haven" exact="12km"/>
+                  </create_ship>
+                  <do_if value="$Nova">
+                    <set_owner object="$Nova" faction="faction.player" overridenpc="true"/>
+                    <set_object_name object="$Nova" name="{987462,19}"/>
+                    <!-- Match the starting Charubah, including its stores. Software has no blueprints. -->
+                    <add_blueprints wares="[
+                      ware.hapan_m, ware.engine_hapan_m, ware.thruster_gen_m_allround_01_mk2,
+                      ware.shield_m_cec600yt_01, ware.weapon_ga60_m_laser, ware.weapon_krupx_s_guided,
+                      ware.missile_ion_light, ware.missile_proton_light,
+                      ware.countermeasure_flares_01, ware.satellite_mk2
+                    ]"/>
+                    <set_value name="parent.$Restored" exact="true"/>
+                    <write_to_logbook category="general" title="{987462,17}" text="{987462,18}.[$Nova.name, $Haven.name, $Haven.sector.name]" object="$Nova" interaction="showonmap"/>
+                    <show_notification text="{987462,20}.[$Haven.sector.name]"/>
+                    <remove_mission cue="parent" type="completed"/>
+                  </do_if>
+                </do_if>
+                <do_if value="not parent.$Restored">
+                  <reset_cue cue="this"/>
+                </do_if>
+              </actions>
+            </cue>
+          </cues>
+        </cue>
+      </cues>
+    </cue>
+
+    <!-- Existing campaigns only. Never replay the start or its rewards. -->
+    <cue name="Exiled_Noble_PIR_031" module="renab_exiled_noble" instantiate="true">
+      <conditions>
+        <event_game_loaded/>
+        <check_value value="player.module == 'renab_exiled_noble'"/>
+        <check_value value="not faction.valarian.isrelationlocked or faction.player.relationto.{faction.valarian} != 0.1f"/>
+      </conditions>
+      <actions>
+        <run_actions ref="FixSyndicateStanding"/>
+      </actions>
+    </cue>
+    <library name="FixSyndicateStanding">
+      <actions>
+        <set_faction_relation_locked faction="faction.valarian" locked="false"/>
+        <set_faction_relation faction="faction.valarian" otherfaction="faction.player" value="0.1"/>
+        <set_faction_relation_locked faction="faction.valarian" locked="true"/>
+      </actions>
+    </library>
+  </cues>
+</mdscript>
