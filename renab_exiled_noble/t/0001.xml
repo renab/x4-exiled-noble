@@ -15,6 +15,7 @@
     <t id="19">HKS Vindication</t>
     <t id="20">House Kaelith restored. HKS Vindication has arrived in %1.</t>
     <t id="30">Hapan Corsair — Intimidation</t>
-    <t id="31">You have tested the nerve of the captain aboard %1. While you fly, each failed bailout roll under fire weakens their resolve. Demand surrender while the pressure lasts. After a minute without a qualifying attack, the captain recovers.</t>
+    <t id="31">You have tested the nerve of the captain aboard %1. Each failed bailout roll under fire from you or your fleet weakens their resolve. Demand surrender while the pressure lasts. After a minute without a qualifying attack, the captain recovers.</t>
+    <t id="32">House Kaelith privateers report that %1 tested the nerve of the captain aboard %2. Hapan Corsair applied to a bailout roll with a %3 percent chance. Your fleet shares intimidation against that captain.</t>
   </page>
 </language>

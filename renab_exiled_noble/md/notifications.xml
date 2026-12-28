@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <diff>
   <!-- SWI 0.91 runs this instanced cue for hits and surrender requests.
-       Check the saved start and current helm on every roll, including old saves. -->
+       Resolve the saved start and current fleet on each roll, including old saves. -->
   <add sel="//cue[@name='PlayerOwnedShipAttacks']//do_if[@value=&quot;event.name != 'event_cue_signalled' or (($target.people.count)f / ($target.people.capacity)f) lt ((16 - $target.pilot.skill.morale)f / 16.0)&quot;]" pos="before">
-    <set_value name="$renabCorsair" exact="player.module == 'renab_exiled_noble' and $attacker == player.controlled and $attacker == player.occupiedship and $attacker.isclass.ship and not $attacker.isclass.spacesuit and not $target.isplayerowned and not $testcheat?"/>
+    <set_value name="$renabHelm" exact="$attacker == player.controlled and $attacker == player.occupiedship"/>
+    <set_value name="$renabFleet" exact="false"/>
+    <set_value name="$renabEligible" exact="player.module == 'renab_exiled_noble' and $attacker.isclass.ship and not $attacker.isclass.spacesuit and not $target.isplayerowned and not $testcheat?"/>
+    <do_if value="$renabEligible and not $renabHelm and $attacker.isplayerowned and not $attacker.isunit and not $attacker.islasertower">
+      <!-- Ship-led groups only. A lone privateer captain still represents the House. -->
+      <set_value name="$renabFleet" exact="(@$attacker.commander.isclass.ship and $attacker.commander.isplayerowned) or @$attacker.defaultorder.id == 'KaelithPrivateer'"/>
+      <do_if value="not $renabFleet">
+        <do_for_each name="$renabWing" in="$attacker.subordinates">
+          <do_if value="@$renabWing.isoperational and $renabWing.isplayerowned and $renabWing.isclass.ship and not $renabWing.isunit and not $renabWing.islasertower">
+            <set_value name="$renabFleet" exact="true"/>
+            <break/>
+          </do_if>
+        </do_for_each>
+      </do_if>
+    </do_if>
+    <set_value name="$renabCorsair" exact="$renabEligible and ($renabHelm or $renabFleet)"/>
     <set_value name="$renabMorale" exact="$target.pilot.skill.morale"/>
     <do_if value="$renabCorsair">
       <!-- A pilot remembers only their own last encounter. Expire lazily, with no polling. -->
@@ -35,7 +50,11 @@
       </do_if>
       <set_value name="$target.pilot.$renabCorsairPressure" exact="$renabPressure"/>
       <set_value name="$target.pilot.$renabCorsairUntil" exact="player.age + 60s"/>
-      <do_if value="not player.entity.$renabCorsairSeen?">
+      <do_if value="$renabFleet and not player.entity.$renabFleetCorsairSeen?">
+        <set_value name="player.entity.$renabFleetCorsairSeen" exact="true"/>
+        <write_to_logbook category="general" title="{987462,30}" text="{987462,32}.[$attacker.idcode,$target.idcode,$ejectchance]"/>
+      </do_if>
+      <do_if value="$renabHelm and not player.entity.$renabCorsairSeen?">
         <set_value name="player.entity.$renabCorsairSeen" exact="true"/>
         <write_to_logbook category="general" title="{987462,30}" text="{987462,31}.[$target.knownname]"/>
       </do_if>
