@@ -57,7 +57,11 @@ assert qualifies(**solo, **{"@$renabWing.isoperational":True})
 assert not qualifies(**solo, **{"@$renabWing.isoperational":True,"$renabWing.isunit":True})
 assert qualifies(**solo, **{"player.controlled":"KMA-940","player.occupiedship":"KMA-940"})
 boost, = patch.findall(".//set_value[@name='$ejectchance']")
-assert boost.get("exact") == "[$ejectchance * 2, 50].min"
+match = re.fullmatch(r"\[\$ejectchance \* (\d+), (\d+)\]\.min", boost.get("exact"))
+assert match
+multiplier, cap = map(int, match.groups())
+for base, expected in [(1, 4), (2.5, 10), (12.5, 50), (20, 50)]:
+    assert min(base * multiplier, cap) == expected
 after = patch.find("add[@pos='after']/do_if")
 assert after.get("value") == "$renabCorsair and event.name != 'event_cue_signalled'"
 assert after.find("do_if[@value='not $eject?']/set_value").get("exact") == "[$renabPressure + 1, 12].min"

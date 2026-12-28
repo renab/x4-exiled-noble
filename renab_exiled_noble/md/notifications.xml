@@ -37,7 +37,7 @@
   <!-- Apply once after SWI's minimum chance and combat-ship penalty. -->
   <add sel="//cue[@name='PlayerOwnedShipAttacks']//do_if[@chance='if not $testcheat? then $ejectchance else 100']" pos="before">
     <do_if value="$renabCorsair">
-      <set_value name="$ejectchance" exact="[$ejectchance * 2, 50].min"/>
+      <set_value name="$ejectchance" exact="[$ejectchance * 4, 50].min"/>
     </do_if>
   </add>
 
